@@ -22,7 +22,7 @@ LAYOUT: envelope -> cartão (paisagem no computador, retrato no celular) -> cont
 *{box-sizing:border-box;min-width:0}
 html,body{min-height:100%}
 html{background:var(--bg)}
-body{margin:0;color:var(--wine);font:500 18px/1.55 "Cormorant Garamond",Georgia,serif;overflow-x:clip;
+body{margin:0;font-variant-numeric:lining-nums;color:var(--wine);font:500 18px/1.55 "Cormorant Garamond",Georgia,serif;overflow-x:clip;
 background:radial-gradient(90% 700px at 50% 0%,#fbf4f1,var(--bg)) no-repeat}
 .script{font-family:"Great Vibes","Pinyon Script",cursive;font-weight:400}
 
@@ -45,7 +45,7 @@ box-shadow:inset 0 -1px 0 #e3cdb6}
 .env .flapline{z-index:3;clip-path:polygon(0 0,100% 0,50% 57%);background:none;pointer-events:none;transition:opacity .3s}
 .env .flapline svg{width:100%;height:100%}
 .seal{position:absolute;left:50%!important;top:55%!important;right:auto!important;bottom:auto!important;width:78px;height:78px;margin:-39px 0 0 -39px;border-radius:50%!important;z-index:4;
-background:radial-gradient(circle at 34% 30%,#b8405f,#8c1f3c 55%,#5e1027);display:grid;place-items:center;color:#f3d9a4;font-size:36px;padding-top:4px;
+background:radial-gradient(circle at 34% 30%,#b8405f,#8c1f3c 55%,#5e1027);display:grid;place-items:center;color:#f3d9a4;font-size:27px;letter-spacing:-.06em;padding:4px 4px 0 0;white-space:nowrap;
 box-shadow:0 5px 10px rgba(70,10,25,.35),inset 0 0 0 4px rgba(255,255,255,.12),inset 0 0 0 7px rgba(200,162,92,.55);transition:opacity .4s}
 .env.open .flap{transform:rotateX(180deg);z-index:0}
 .env.open .flapline{opacity:0}
@@ -90,7 +90,7 @@ background-image:repeating-linear-gradient(0deg,rgba(150,120,100,.025) 0 1px,tra
 .count{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:38px auto 6px;max-width:460px}
 .count div{background:var(--paper);border:1px solid var(--line);padding:12px 4px 8px;text-align:center;position:relative}
 .count div::after{content:"";position:absolute;inset:4px;border:1px solid var(--gold);opacity:.35;pointer-events:none}
-.count b{display:block;font-size:clamp(30px,6vw,40px);line-height:1;font-weight:600;font-variant-numeric:tabular-nums}
+.count b{display:block;font-size:clamp(30px,6vw,40px);line-height:1;font-weight:600;font-variant-numeric:lining-nums tabular-nums}
 .count span{font-size:15px;color:var(--soft)}
 .cap{text-align:center;color:var(--soft);margin:0}
 #done{text-align:center;font-size:34px;margin:24px 0;display:none}
