@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>100 anos de Moça Holanda</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE: terno, elegante, familiar — muito ar, poucos tons
+IDEA: o convite impresso dentro de um envelope lacrado com cera "MH"
+PICTURE: envelope que se abre e revela o cartão com folhas vinho e veios dourados
+COLOUR and TYPE: papel marfim, vinho, rosé e dourado; Pinyon Script + Cormorant Garamond
+LAYOUT: tela 1 = envelope; depois cartão central, detalhes, contagem e botões em uma coluna
+*/
+:root{color-scheme:light dark;
+--bg:light-dark(#f4e6e4,#1c0b11);--paper:light-dark(#fffaf5,#2a141b);--ink:light-dark(#4a1422,#f6e3e3);
+--wine:light-dark(#7b1e36,#e7a3b2);--rose:#c9566e;--blush:light-dark(#f1cfd5,#4b2430);--gold:light-dark(#b38b4d,#d9b878);
+--soft:light-dark(#7d5a60,#c9a9ae);--line:light-dark(#e6cfc4,#4a2b33)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:radial-gradient(120% 80% at 50% 0%,var(--blush),var(--bg) 60%);background-attachment:fixed;color:var(--ink);
+font:500 18px/1.55 "Cormorant Garamond",Georgia,serif;overflow-x:clip}
+.script{font-family:"Pinyon Script",cursive;font-weight:400}
+button,a.btn{font:inherit}
+
+/* ---------- envelope ---------- */
+#intro{position:fixed;inset:0;display:grid;place-items:center;z-index:5;padding:24px;transition:opacity .8s ease,visibility .8s}
+#intro.gone{opacity:0;visibility:hidden}
+.intro-wrap{display:grid;justify-items:center;gap:22px;text-align:center}
+.to{font-size:clamp(30px,6vw,44px);color:var(--wine);line-height:1.05;margin:0}
+.env{position:relative;width:min(86vw,440px);aspect-ratio:1.45;cursor:pointer;border:0;padding:0;background:none;perspective:900px}
+.env:focus-visible{outline:2px solid var(--gold);outline-offset:8px;border-radius:6px}
+.env .back,.env .front,.env .flap{position:absolute;inset:0;border-radius:6px}
+.env .back{background:linear-gradient(#8a2a42,#6d1a2f);box-shadow:0 24px 50px -18px rgba(70,10,25,.55)}
+.env .peek{position:absolute;left:7%;right:7%;top:8%;bottom:10%;background:var(--paper);border-radius:3px;transition:transform 1s cubic-bezier(.3,.7,.2,1) .45s}
+.env .front{background:linear-gradient(160deg,#9b3250,#7b1e36);clip-path:polygon(0 0,50% 56%,100% 0,100% 100%,0 100%)}
+.env .front::after{content:"";position:absolute;inset:0;clip-path:polygon(0 100%,50% 52%,100% 100%);background:linear-gradient(#8e2945,#74203a)}
+.env .flap{background:linear-gradient(#a53a58,#8a2a42);clip-path:polygon(0 0,100% 0,50% 58%);transform-origin:top;transition:transform .7s ease;z-index:2}
+.seal{position:absolute;left:50%;top:56%;width:74px;height:74px;margin:-37px 0 0 -37px;border-radius:50%;z-index:3;
+background:radial-gradient(circle at 35% 30%,#e9c98d,#b38b4d 55%,#86632f);display:grid;place-items:center;color:#5a1426;font-size:34px;
+box-shadow:0 4px 10px rgba(40,5,15,.45),inset 0 0 0 5px rgba(255,255,255,.18);transition:opacity .4s}
+.env.open .flap{transform:rotateX(180deg);z-index:0}
+.env.open .seal{opacity:0}
+.env.open .peek{transform:translateY(-38%)}
+.hint{font-size:17px;color:var(--soft);margin:0;animation:pulse 2.2s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.45}}
+
+/* ---------- page ---------- */
+main{opacity:0;transition:opacity 1s ease .2s;max-width:760px;margin:0 auto;padding:clamp(20px,5vw,56px) 16px 64px}
+main.show{opacity:1}
+.card{position:relative;background:var(--paper);border-radius:6px;overflow:hidden;
+box-shadow:0 30px 60px -30px rgba(80,15,30,.45),0 2px 0 rgba(0,0,0,.03);padding:clamp(48px,9vw,84px) clamp(22px,8vw,72px) clamp(150px,24vw,200px);text-align:center}
+.card::before{content:"";position:absolute;inset:14px;border:1.5px solid var(--gold);opacity:.55;pointer-events:none;border-radius:2px}
+.leaves{position:absolute;left:0;right:0;bottom:0;width:100%;height:auto;pointer-events:none}
+.mono{position:absolute;left:50%;top:50%;transform:translate(-50%,-30%);font-size:clamp(130px,26vw,200px);color:var(--gold);opacity:.13;pointer-events:none;line-height:1}
+.lead{font-size:clamp(25px,4.6vw,34px);line-height:1.3;color:var(--wine);margin:0 auto;max-width:30ch;text-wrap:balance;position:relative}
+.name{display:block;font-size:clamp(52px,12vw,88px);line-height:1.05;margin:.18em 0 .08em;color:var(--wine)}
+.hundred{display:inline-flex;align-items:baseline;gap:.25em;font-weight:700;letter-spacing:.02em;color:var(--gold);font-size:clamp(20px,3.6vw,24px);position:relative}
+.hundred b{font-size:2.2em;line-height:1}
+.sign{font-size:clamp(26px,5vw,34px);color:var(--wine);margin:26px 0 0;position:relative}
+
+.date{text-align:center;margin:40px 0 8px}
+.date .dow{font-size:19px;color:var(--soft);margin:0}
+.date .big{font-size:clamp(34px,6vw,46px);line-height:1.05;font-weight:600;margin:4px 0 0;color:var(--wine)}
+
+.count{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:26px auto 8px;max-width:460px}
+.count div{background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:12px 4px;text-align:center}
+.count b{display:block;font-size:clamp(28px,6vw,38px);line-height:1;color:var(--wine);font-variant-numeric:tabular-nums}
+.count span{font-size:15px;color:var(--soft)}
+#done{text-align:center;font-size:24px;color:var(--wine);margin:18px 0;display:none}
+
+.events{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:36px}
+.ev{background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:24px 22px;display:flex;flex-direction:column;gap:6px}
+.ev h2{font-family:"Pinyon Script",cursive;font-weight:400;font-size:40px;line-height:1.05;margin:0;color:var(--wine)}
+.ev .time{font-size:22px;font-weight:700;color:var(--gold);white-space:nowrap;margin:0}
+.ev .place{font-size:20px;font-weight:600;margin:4px 0 0}
+.ev .addr{color:var(--soft);margin:0 0 12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:10px 18px;border-radius:999px;
+text-decoration:none;font-weight:700;font-size:17px;border:1.5px solid var(--wine);color:var(--wine);background:transparent;cursor:pointer;margin-top:auto}
+.btn:hover{background:var(--wine);color:var(--paper)}
+.btn:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.btn.fill{background:var(--wine);color:var(--paper)}
+.btn.fill:hover{filter:brightness(1.1)}
+.btn svg{width:18px;height:18px;flex:none}
+.actions{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin:34px 0 0}
+.foot{text-align:center;color:var(--soft);font-size:17px;margin:40px 0 0}
+.foot .script{font-size:30px;color:var(--wine);display:block}
+
+/* petals */
+.petals{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:1}
+.petals i{position:absolute;top:-40px;width:16px;height:22px;border-radius:80% 0 80% 0;background:linear-gradient(135deg,#d77a8e,#8e2945);opacity:.55;animation:fall linear infinite}
+@keyframes fall{to{transform:translate3d(var(--dx),110vh,0) rotate(540deg)}}
+main{position:relative;z-index:2}
+
+@media(max-width:600px){.events{grid-template-columns:minmax(0,1fr)}.count{gap:6px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}.petals{display:none}}
+</style>
+</head>
+<body>
+
+<div class="petals" aria-hidden="true" id="petals"></div>
+
+<section id="intro" aria-label="Envelope do convite">
+  <div class="intro-wrap">
+    <p class="to script">Um convite especial para você</p>
+    <button class="env" id="env" aria-label="Abrir o convite">
+      <span class="back"></span>
+      <span class="peek"></span>
+      <span class="front"></span>
+      <span class="flap"></span>
+      <span class="seal script">MH</span>
+    </button>
+    <p class="hint">Toque no envelope para abrir</p>
+  </div>
+</section>
+
+<main id="main" aria-hidden="true">
+  <article class="card">
+    <span class="mono script" aria-hidden="true">MH</span>
+    <p class="lead script">Com o coração transbordando de gratidão a Deus, convidamos você(s) para juntos comemorarmos os</p>
+    <p class="hundred" style="margin:18px 0 0"><b>100</b> anos de</p>
+    <span class="name script">Moça Holanda</span>
+    <p class="lead script">a mulher que deu início à nossa história.</p>
+    <p class="sign script">Seus filhos, netos e bisnetos</p>
+
+    <svg class="leaves" viewBox="0 0 800 220" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+      <defs>
+        <linearGradient id="lg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e59aa9"/><stop offset="1" stop-color="#8e2945"/></linearGradient>
+        <linearGradient id="lg2" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f2b7c2"/><stop offset="1" stop-color="#b03a57"/></linearGradient>
+        <g id="leaf">
+          <path d="M0 0 C 40 -70 150 -90 220 -40 C 160 10 60 30 0 0 Z"/>
+          <path d="M0 0 C 70 -25 140 -40 220 -40" fill="none" stroke="#d9b878" stroke-width="1.6" opacity=".9"/>
+          <path d="M60 -12 l18 -30 M100 -22 l22 -32 M140 -30 l20 -28 M80 -16 l26 18 M125 -26 l28 14" fill="none" stroke="#d9b878" stroke-width="1" opacity=".75"/>
+        </g>
+      </defs>
+      <use href="#leaf" fill="url(#lg1)" transform="translate(-30 230) rotate(-38) scale(1.25)"/>
+      <use href="#leaf" fill="url(#lg2)" transform="translate(40 235) rotate(-12) scale(.9)" opacity=".9"/>
+      <use href="#leaf" fill="url(#lg1)" transform="translate(830 230) rotate(-142) scale(1.25)"/>
+      <use href="#leaf" fill="url(#lg2)" transform="translate(770 238) rotate(-170) scale(.85)" opacity=".9"/>
+      <use href="#leaf" fill="url(#lg2)" transform="translate(300 250) rotate(-20) scale(.7)" opacity=".55"/>
+      <use href="#leaf" fill="url(#lg1)" transform="translate(520 250) rotate(-160) scale(.65)" opacity=".5"/>
+    </svg>
+  </article>
+
+  <section class="date">
+    <p class="dow">Sábado</p>
+    <p class="big">9 de janeiro de 2027</p>
+  </section>
+
+  <div class="count" id="count" aria-live="polite">
+    <div><b id="d">–</b><span>dias</span></div>
+    <div><b id="h">–</b><span>horas</span></div>
+    <div><b id="m">–</b><span>minutos</span></div>
+    <div><b id="s">–</b><span>segundos</span></div>
+  </div>
+  <p id="done" class="script">Hoje é o grande dia!</p>
+
+  <section class="events">
+    <div class="ev">
+      <h2>Missa</h2>
+      <p class="time">19h</p>
+      <p class="place">Seminário São José</p>
+      <p class="addr">Avenida Rui Barbosa, 200<br>Heliópolis · Garanhuns</p>
+      <a class="btn" href="https://www.google.com/maps/search/?api=1&query=Semin%C3%A1rio%20S%C3%A3o%20Jos%C3%A9%2C%20Avenida%20Rui%20Barbosa%2C%20200%2C%20Heli%C3%B3polis%2C%20Garanhuns%20-%20PE" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
+        Como chegar
+      </a>
+    </div>
+    <div class="ev">
+      <h2>Recepção</h2>
+      <p class="time">Após a missa</p>
+      <p class="place">Chalé Recepções 2</p>
+      <p class="addr">Avenida Rui Barbosa, 1395<br>Heliópolis · Garanhuns</p>
+      <a class="btn" href="https://www.google.com/maps/search/?api=1&query=Chal%C3%A9%20Recep%C3%A7%C3%B5es%202%2C%20Avenida%20Rui%20Barbosa%2C%201395%2C%20Heli%C3%B3polis%2C%20Garanhuns%20-%20PE" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
+        Como chegar
+      </a>
+    </div>
+  </section>
+
+  <div class="actions">
+    <a class="btn fill" target="_blank" rel="noopener"
+       href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=100%20anos%20de%20Mo%C3%A7a%20Holanda&dates=20270109T190000%2F20270109T235900&ctz=America%2FRecife&details=Missa%20%C3%A0s%2019h%20no%20Semin%C3%A1rio%20S%C3%A3o%20Jos%C3%A9%20(Av.%20Rui%20Barbosa%2C%20200).%20Recep%C3%A7%C3%A3o%20em%20seguida%20no%20Chal%C3%A9%20Recep%C3%A7%C3%B5es%202%20(Av.%20Rui%20Barbosa%2C%201395)%2C%20Heli%C3%B3polis%20-%20Garanhuns.&location=Semin%C3%A1rio%20S%C3%A3o%20Jos%C3%A9%2C%20Av.%20Rui%20Barbosa%2C%20200%2C%20Heli%C3%B3polis%2C%20Garanhuns%20-%20PE">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
+      Salvar na agenda
+    </a>
+    <button class="btn" id="again" type="button">Ver o envelope de novo</button>
+  </div>
+
+  <p class="foot"><span class="script">Sua presença é o nosso presente</span>Com carinho, a família de Moça Holanda</p>
+</main>
+
+<script>
+{
+  const env=document.getElementById('env'),intro=document.getElementById('intro'),main=document.getElementById('main');
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const open=()=>{
+    if(env.classList.contains('open'))return;
+    env.classList.add('open');
+    setTimeout(()=>{intro.classList.add('gone');main.classList.add('show');main.removeAttribute('aria-hidden');window.scrollTo(0,0)},reduce?0:1500);
+  };
+  env.addEventListener('click',open);
+  document.getElementById('again').addEventListener('click',()=>{
+    main.classList.remove('show');main.setAttribute('aria-hidden','true');
+    env.classList.remove('open');intro.classList.remove('gone');
+  });
+
+  /* contagem regressiva — 09/01/2027 19h, horário de Pernambuco (UTC-3) */
+  const target=new Date('2027-01-09T19:00:00-03:00').getTime();
+  const el=id=>document.getElementById(id);
+  const pad=n=>String(n).padStart(2,'0');
+  const tick=()=>{
+    const diff=target-Date.now();
+    if(diff<=0){el('count').style.display='none';el('done').style.display='block';return}
+    const s=Math.floor(diff/1000);
+    el('d').textContent=Math.floor(s/86400);
+    el('h').textContent=pad(Math.floor(s%86400/3600));
+    el('m').textContent=pad(Math.floor(s%3600/60));
+    el('s').textContent=pad(s%60);
+  };
+  tick();setInterval(tick,1000);
+
+  /* pétalas caindo */
+  if(!reduce){
+    const box=document.getElementById('petals');
+    box.innerHTML=Array.from({length:14},()=>{
+      const l=Math.random()*100,d=9+Math.random()*9,dl=-Math.random()*18,dx=(Math.random()*160-80)+'px',sc=.6+Math.random()*.7;
+      return `<i style="left:${l}%;animation-duration:${d}s;animation-delay:${dl}s;--dx:${dx};scale:${sc}"></i>`;
+    }).join('');
+  }
+}
+</script>
+</body>
+</html>
